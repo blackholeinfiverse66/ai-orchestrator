@@ -1,0 +1,396 @@
+/* stylelint-disable */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom styles */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-gray-50 text-gray-900;
+    /* Use CSS variables for theming */
+    color: var(--text);
+    background-color: var(--bg);
+  }
+}
+
+:root {
+  --primary: 59 130 246; /* rgb parts for tailwind-like usage */
+  --accent: 124 58 237;
+  --success: 16 185 129;
+  --warning: 245 158 11;
+  --error: 244 63 94;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --text: #0f172a;
+  --glass-border: rgba(255,255,255,0.08);
+  --card-border: #51555a; /* stronger, more visible light border */
+  --surface-elevation: 0 8px 28px rgba(12,18,28,0.08);
+}
+
+.dark {
+  --bg: #000000; /* black background for max contrast */
+  --card: #0b0b0b; /* near-black card for subtle separation */
+  --muted: #cfcfcf; /* light muted for readability */
+  --text: #ffffff; /* white text for maximum contrast */
+  --glass-border: rgba(255,255,255,0.12);
+  --card-border: rgba(255, 255, 255, 0.22); /* strong light border on dark */
+  --surface-elevation: 0 12px 40px rgba(0,0,0,0.75);
+}
+
+/* Make some common tailwind utility classes adapt in dark mode when PostCSS isn't applied in the editor */
+.dark .bg-white { background-color: var(--card) !important; }
+.dark .bg-gray-50 { background-color: rgba(255,255,255,0.03) !important; }
+.dark .text-gray-900 { color: var(--text) !important; }
+.dark .text-gray-700 { color: var(--text) !important; }
+.dark .text-gray-600 { color: var(--muted) !important; }
+.dark .text-gray-500 { color: var(--muted) !important; }
+.dark .text-gray-400 { color: rgba(255,255,255,0.6) !important; }
+.dark .bg-gray-100 { background-color: rgba(255,255,255,0.04) !important; }
+.dark .border-gray-200 { border-color: rgba(255,255,255,0.04) !important; }
+
+/* Sidebar specific styles */
+.sidebar {
+  background-color: var(--card);
+  border-right: 1px solid var(--card-border);
+  overflow: hidden;
+}
+.dark .sidebar { background-color: var(--card); }
+
+/* Dark-mode hover and focus improvements */
+.dark .table tbody tr:hover {
+  background-color: rgba(255,255,255,0.02);
+}
+
+.dark .card:hover,
+.dark .card:focus-within {
+  box-shadow: 0 20px 50px rgba(2,6,23,0.55);
+}
+
+/* Inputs and badges in dark mode */
+.dark .input { background-color: rgba(255,255,255,0.02); border-color: var(--card-border); color: var(--text); }
+.dark .glass-badge { background-color: rgba(255,255,255,0.04); color: var(--text); }
+
+/* Make sidebar sections and items visually separated */
+.sidebar > div > .flex:first-child {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--card-border);
+  margin-bottom: 0.5rem;
+  border-radius: 8px;
+}
+
+.dark .sidebar > div > .flex:first-child {
+  background-color: rgba(255,255,255,0.02);
+  border-bottom-color: var(--card-border);
+}
+
+.sidebar nav ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.25rem 0.25rem 0.5rem 0.25rem;
+}
+
+.sidebar nav ul li a {
+  display: block;
+  border: 1px solid transparent;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  transition: background-color .12s ease, border-color .12s ease, transform .12s ease, color .12s ease;
+}
+
+.sidebar nav ul li a:hover {
+  background-color: rgba(var(--primary), 0.04);
+  border-color: var(--card-border);
+  transform: translateX(4px);
+}
+
+.sidebar nav ul li a[aria-current="page"],
+.sidebar nav ul li a:focus {
+  background-color: rgba(var(--primary), 0.08);
+  border-color: rgba(var(--primary), 0.18);
+  color: rgb(var(--primary));
+}
+
+.dark .sidebar nav ul li a[aria-current="page"],
+.dark .sidebar nav ul li a:focus {
+  background-color: rgba(255,255,255,0.03);
+  border-color: rgba(255,255,255,0.06);
+  color: rgb(var(--primary));
+}
+
+.sidebar > div > div:last-child {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--card-border);
+  margin-top: 0.75rem;
+  font-size: 12px;
+}
+
+.dark .sidebar > div > div:last-child {
+  border-top-color: var(--card-border);
+}
+
+.dark .sidebar nav ul li a:hover {
+  background-color: rgba(255,255,255,0.02);
+}
+
+/* Ensure badges and small surfaces adapt */
+.glass-badge { background-color: rgba(255,255,255,0.6); }
+.dark .glass-badge { background-color: rgba(255,255,255,0.06); }
+
+@layer components {
+  .card {
+    @apply rounded-lg;
+    border: 1px solid var(--card-border);
+    box-shadow: var(--surface-elevation);
+    background-color: var(--card);
+    position: relative;
+  }
+  
+  .card-header {
+    @apply px-6 py-4;
+    border-bottom: 1px solid var(--card-border);
+  }
+  
+  .card-body {
+    @apply px-6 py-4;
+  }
+  
+  .btn {
+    @apply inline-flex items-center justify-center px-4 py-2 text-sm font-medium rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2;
+    border: 1px solid transparent;
+  }
+  
+  .btn-primary {
+    @apply btn text-white;
+    background-color: rgb(var(--primary));
+    border-color: rgba(var(--primary), 0.15);
+    box-shadow: 0 3px 10px rgba(var(--primary), 0.08);
+  }
+  
+  .btn-secondary {
+    @apply btn bg-gray-200 text-gray-900 hover:bg-gray-300 focus:ring-gray-500;
+    border-color: rgba(15,23,42,0.06);
+  }
+  
+  .btn-success {
+    @apply btn bg-success-600 text-white hover:bg-success-700 focus:ring-success-500;
+  }
+  
+  .btn-warning {
+    @apply btn bg-warning-600 text-white hover:bg-warning-700 focus:ring-warning-500;
+  }
+  
+  .btn-error {
+    @apply btn bg-error-600 text-white hover:bg-error-700 focus:ring-error-500;
+  }
+  
+  .input {
+    @apply block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none;
+    transition: box-shadow .12s ease, transform .12s ease, border-color .12s ease;
+    border-color: var(--card-border);
+    background-color: var(--card);
+  }
+  
+  .input-error {
+    @apply input border-error-300 focus:ring-error-500 focus:border-error-500;
+  }
+  
+  .label {
+    @apply block text-sm font-medium text-gray-700;
+  }
+  
+  .table {
+    @apply min-w-full;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--card-border);
+    background-color: var(--card);
+  }
+  
+  .table-header {
+    @apply bg-gray-50;
+    border-bottom: 1px solid var(--card-border);
+  }
+  
+  .table-header-cell {
+    @apply px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider;
+  }
+  
+  .table-body {
+    @apply bg-white;
+    background-color: var(--card);
+  }
+  
+  .table-cell {
+    @apply px-6 py-4 whitespace-nowrap text-sm text-gray-900;
+    border-bottom: 1px solid var(--card-border);
+  }
+  
+  .status-badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  
+  .status-success {
+    @apply status-badge bg-success-100 text-success-800;
+  }
+  
+  .status-warning {
+    @apply status-badge bg-warning-100 text-warning-800;
+  }
+  
+  .status-error {
+    @apply status-badge bg-error-100 text-error-800;
+  }
+  
+  .status-pending {
+    @apply status-badge bg-gray-100 text-gray-800;
+  }
+
+  /* Page-level section separators and titles (no boxed styling; container box is `app-main-box`) */
+  .page-section {
+    padding: 1.25rem 0;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    @apply text-lg font-semibold text-gray-900 mb-2;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--card-border);
+    margin: 0.75rem 0;
+  }
+
+  /* Card spacing and hover/focus accent */
+  .card + .card {
+    margin-top: 1rem;
+  }
+
+  .card-focus-accent {
+    transition: box-shadow .12s ease, transform .12s ease, border-color .12s ease;
+  }
+
+  .card:hover,
+  .card:focus-within {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 40px rgba(2,6,23,0.09);
+    border-color: var(--card-border);
+    border-left-width: 4px;
+    border-left-style: solid;
+    border-left-color: rgba(var(--primary), 0.12);
+  }
+
+  /* Table row hover and clearer row separators */
+  .table tbody tr:hover {
+    background-color: rgba(59,130,246,0.04); /* subtle primary tint */
+  }
+
+  .table-row {
+    border-bottom: 1px solid var(--card-border);
+  }
+
+  /* Input focus for clarity */
+  .input:focus {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(var(--primary), 0.12);
+    border-color: rgba(var(--primary), 0.6);
+  }
+
+  /* stronger left accent when a card has focus within (keyboard focus) */
+  .card:focus-within {
+    border-left-color: rgba(var(--primary), 0.28);
+  }
+
+  /* page sections should not be boxed when inside the main app box */
+  .page-section {
+    background-color: transparent;
+    border: none;
+    padding: 1rem 1.25rem;
+    border-radius: 0;
+    margin-bottom: 1rem;
+  }
+
+  .dark .page-section {
+    background-color: transparent;
+  }
+}
+
+/* Glassmorphism utilities */
+.glass-topbar {
+  background: rgba(255,255,255,0.6);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(15,23,42,0.06);
+}
+
+.dark .glass-topbar {
+  background: rgba(6,8,15,0.42);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.glass-card {
+  background: rgba(255,255,255,0.72);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--card-border);
+}
+
+.dark .glass-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.ui-glass .card {
+  /* apply glass to cards when glass mode is enabled */
+  background: rgba(255,255,255,0.72);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(15,23,42,0.06);
+}
+
+.glass-badge {
+  background: rgba(255,255,255,0.6);
+  border: 1px solid rgba(15,23,42,0.06);
+  padding: 4px 8px; border-radius: 9999px; font-size: 12px;
+}
+
+/* Add visible borders to common interactive components */
+.btn { border: 1px solid var(--card-border); }
+.input { border: 1px solid var(--card-border); }
+.glass-badge { border: 1px solid var(--card-border); }
+.card { border: 1px solid var(--card-border); }
+.table { border: 1px solid var(--card-border); }
+.page-section { border: 1px solid var(--card-border); }
+
+/* Vertical separator between sidebar and topbar */
+.glass-topbar { position: relative; }
+/* horizontal separator directly below the topbar */
+.glass-topbar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--card-border);
+  opacity: 0.95;
+}
+
+/* boxed separation for main content area */
+/*.app-main-box {
+  background-color: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  box-shadow: var(--surface-elevation);
+}
+.app-main-box > * {
+  /* keep existing page padding inside boxed container */
+
+
+
